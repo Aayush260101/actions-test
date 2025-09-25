@@ -11,10 +11,6 @@ on:
         description: 'Proceed with Step 3? (yes/no)'
         required: true
         default: 'no'
-      proceed_step4:
-        description: 'Proceed with Step 4? (yes/no)'
-        required: true
-        default: 'no'
 
 jobs:
   step1:
