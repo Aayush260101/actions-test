@@ -1,0 +1,38 @@
+name: Test Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      proceed_step2:
+        description: 'Proceed with Step 2? (yes/no)'
+        required: true
+        default: 'no'
+      proceed_step3:
+        description: 'Proceed with Step 3? (yes/no)'
+        required: true
+        default: 'no'
+      proceed_step4:
+        description: 'Proceed with Step 4? (yes/no)'
+        required: true
+        default: 'no'
+
+jobs:
+  step1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1
+        run: echo "Hello World"
+  step2:
+    needs: step1
+    if: ${{ github.event.inputs.proceed_step2== 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 2
+        run: echo "Hello Moon"
+  step3:
+    needs: step2
+    if: ${{ github.event.inputs.proceed_step3== 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 3
+        run: echo "Hello Mars"      
